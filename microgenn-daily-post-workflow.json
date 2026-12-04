@@ -1,0 +1,251 @@
+{
+ "name": "Microgenn daily post (approval first)",
+ "nodes": [
+  {
+   "id": "1",
+   "name": "Every Mon/Wed/Fri 10:00 IST",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "cronExpression",
+       "expression": "0 10 * * 1,3,5"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "2",
+   "name": "Today's post",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ],
+   "parameters": {
+    "jsCode": "const posts = [{\"n\": 1, \"date\": \"2026-12-07\", \"poster\": \"Main\", \"fb\": \"Most hotels lose bookings every day... and they don't even know it!\\n\\nWhen front office, billing and housekeeping live in different places, small gaps turn into missed bookings and lost revenue. M-HMS brings your front office, billing and housekeeping onto one screen, so you can see what is happening in your hotel right now.\\n\\nMicrogenn has been building hotel software in Coimbatore since 2002.\\n\\nWant to see it in action? WhatsApp us on 8825792662 / 9952511119 for a FREE demo, or visit microgenn.com.\\n\\n#HotelManagement #MicrogennHMS #HotelSoftware #HotelTech #CoimbatoreIT #IndiaHotels #PMSSoftware #HospitalityTech #HotelOwner #BusinessGrowth\", \"ig\": \"Most hotels lose bookings every day... and don't even know it! 🏨\\nOne screen for your front office, billing and housekeeping. Hotel software since 2002.\\n📲 FREE demo: 8825792662 / 9952511119\\n#HotelManagement #MicrogennHMS #HotelSoftware #HotelTech #HospitalityTech #IndiaHotels #HotelOwner #Hospitality #Reels #Trending\", \"image\": \"https://REPLACE_WITH_PUBLIC_URL/posters/Main.png\"}, {\"n\": 2, \"date\": \"2026-12-09\", \"poster\": \"MChannel\", \"fb\": \"Your channel manager is not a technology tool. It is a revenue tool.\\n\\nUpdating rates and availability on every OTA by hand takes time and invites mistakes. M-Channel keeps your rates and availability in sync across OTAs, so you update once and sell everywhere.\\n\\nAsk us for a FREE demo: WhatsApp 8825792662 / 9952511119 or visit microgenn.com.\\n\\n#HotelTech #MicrogennHMS #ChannelManager #HotelSoftware #IndiaHotels #HospitalityTech #HotelOwner #HotelBusiness #BusinessGrowth #Hospitality\", \"ig\": \"Your channel manager is a revenue tool, not just a tech tool. 💡\\nUpdate once. Sell on every OTA.\\n📲 FREE demo: 8825792662 / 9952511119\\n#ChannelManager #HotelTech #MicrogennHMS #HotelSoftware #IndiaHotels #HospitalityTech #HotelOwner #Hospitality #Reels #Viral\", \"image\": \"https://REPLACE_WITH_PUBLIC_URL/posters/MChannel.png\"}, {\"n\": 3, \"date\": \"2026-12-11\", \"poster\": \"AIAgent\", \"fb\": \"Stop paying OTA commission on every booking.\\n\\nOur AI Room Booking Agent takes room bookings for your hotel on WhatsApp, so more guests book with you directly.\\n\\n🎁 FREE Direct Booking Revenue Audit: find out how much your hotel may be losing to OTA commissions every month. You get an OTA vs direct booking analysis, a commission leakage report and ideas to improve revenue.\\n\\nComment AUDIT or WhatsApp us on 8825792662 / 9952511119.\\n\\n#HotelTech #DirectBookings #MicrogennHMS #HotelOwner #IndiaHotels #HospitalityTech #HotelBusiness #BusinessGrowth #Hospitality #TamilNadu\", \"ig\": \"Stop paying OTA commission on every booking. 🏨\\nAI agent takes room bookings on WhatsApp.\\n🎁 Comment AUDIT for a FREE Direct Booking Revenue Audit.\\n📲 8825792662 / 9952511119\\n#DirectBookings #HotelTech #MicrogennHMS #HotelOwner #IndiaHotels #HospitalityTech #Hospitality #Reels #Trending #Viral\", \"image\": \"https://REPLACE_WITH_PUBLIC_URL/posters/AIAgent.png\"}, {\"n\": 4, \"date\": \"2026-12-14\", \"poster\": \"MPOS\", \"fb\": \"The most successful restaurant owners manage reports, not counters.\\n\\nFast, accurate billing at the counter is only the start. With M-POS you get the reports that show what sells, what is billed and where the day's money went, so you decide with data and not guesses.\\n\\nWhatsApp us on 8825792662 / 9952511119 for a FREE demo, or visit microgenn.com.\\n\\n#RestaurantBilling #MPOS #HotelTech #MicrogennHMS #HospitalityTech #RestaurantOwner #SmallBusinessIndia #BusinessGrowth #IndiaHotels #CoimbatoreIT\", \"ig\": \"Successful restaurant owners manage reports, not counters. 🍽️\\nQuick, accurate billing + reports you can trust.\\n📲 FREE demo: 8825792662 / 9952511119\\n#MPOS #RestaurantBilling #HotelTech #MicrogennHMS #RestaurantOwner #SmallBusinessIndia #Hospitality #Reels #Trending #Viral\", \"image\": \"https://REPLACE_WITH_PUBLIC_URL/posters/MPOS.png\"}, {\"n\": 5, \"date\": \"2026-12-16\", \"poster\": \"PowerHub\", \"fb\": \"How much money does your hotel lose to energy waste every hour?\\n\\nEmpty rooms with lights and AC left on add up on your electricity bill. Microgenn Power Automation controls room power to help cut that waste, and it works with our hotel software.\\n\\nWant to see how it could work in your hotel? Reply with your number of rooms and city, or WhatsApp 8825792662 / 9952511119 for a FREE demo.\\n\\n#PowerAutomation #HotelTech #MicrogennHMS #HotelOwner #IndiaHotels #HospitalityTech #SavingElectricity #BusinessGrowth #TamilNadu #Hospitality\", \"ig\": \"How much money does your hotel lose to energy waste every hour? ⚡\\nRoom power automation, built for hotels.\\n📲 FREE demo: 8825792662 / 9952511119\\n#PowerAutomation #HotelTech #MicrogennHMS #HotelOwner #IndiaHotels #HospitalityTech #Hospitality #Reels #Trending #Viral\", \"image\": \"https://REPLACE_WITH_PUBLIC_URL/posters/PowerHub.png\"}, {\"n\": 6, \"date\": \"2026-12-18\", \"poster\": \"MWhatsapp\", \"fb\": \"Your guests are already on WhatsApp. Are you answering them there?\\n\\nM-Whatsapp is a WhatsApp Business platform for hotels: booking confirmations, check-in reminders and guest replies from one place, so no message is missed.\\n\\nGet a FREE demo on WhatsApp: 8825792662 / 9952511119, or visit microgenn.com.\\n\\n#WhatsAppBusiness #HotelTech #MicrogennHMS #GuestExperience #HotelSoftware #IndiaHotels #HospitalityTech #HotelOwner #Hospitality #TamilNadu\", \"ig\": \"Your guests are already on WhatsApp. Answer them there. 💬\\nConfirmations, reminders and replies from one place.\\n📲 FREE demo: 8825792662 / 9952511119\\n#WhatsAppBusiness #HotelTech #MicrogennHMS #GuestExperience #IndiaHotels #HospitalityTech #Hospitality #Reels #Trending #Viral\", \"image\": \"https://REPLACE_WITH_PUBLIC_URL/posters/MWhatsapp.png\"}, {\"n\": 7, \"date\": \"2026-12-21\", \"poster\": \"MStock\", \"fb\": \"Profit is hidden in inventory control, not just in daily sales.\\n\\nIf you don't know what is in your store, you can't know what is leaking out. M-Stock tracks purchases, store issues and stock for hotel kitchens and stores, so you see where your stock goes.\\n\\nWhatsApp us on 8825792662 / 9952511119 for a FREE demo, or visit microgenn.com.\\n\\n#InventoryManagement #MStock #HotelTech #MicrogennHMS #HospitalityTech #HotelOwner #BusinessGrowth #SmallBusinessIndia #IndiaHotels #Hospitality\", \"ig\": \"Profit hides in inventory control, not just in daily sales. 📦\\nKnow what is in your store.\\n📲 FREE demo: 8825792662 / 9952511119\\n#InventoryManagement #MStock #HotelTech #MicrogennHMS #HotelOwner #SmallBusinessIndia #Hospitality #Reels #Trending #Viral\", \"image\": \"https://REPLACE_WITH_PUBLIC_URL/posters/MStock.png\"}, {\"n\": 8, \"date\": \"2026-12-23\", \"poster\": \"MChannel\", \"fb\": \"Many hotels blame OTAs for low direct bookings. Is that the whole story?\\n\\n💸 Want to know how much your hotel could save with more direct bookings? Comment CALCULATE and we will prepare a FREE OTA Commission Savings estimate: your current OTA commissions, the potential savings and the yearly revenue impact.\\n\\nOr WhatsApp us on 8825792662 / 9952511119.\\n\\n#HotelTech #DirectBookings #ChannelManager #MicrogennHMS #IndiaHotels #HotelOwner #HospitalityTech #BusinessGrowth #HotelBusiness #Hospitality\", \"ig\": \"Many hotels blame OTAs for low direct bookings. 🤔\\nComment CALCULATE for a FREE OTA Commission Savings estimate.\\n📲 8825792662 / 9952511119\\n#DirectBookings #ChannelManager #HotelTech #MicrogennHMS #HotelOwner #IndiaHotels #Hospitality #Reels #Trending #Viral\", \"image\": \"https://REPLACE_WITH_PUBLIC_URL/posters/MChannel.png\"}, {\"n\": 9, \"date\": \"2026-12-25\", \"poster\": \"MBar\", \"fb\": \"What you don't monitor today becomes tomorrow's leakage.\\n\\nBar stock and billing need clear control. M-Bar gives your hotel simple bar billing with every order accounted for.\\n\\nWhatsApp us on 8825792662 / 9952511119 for a FREE demo, or visit microgenn.com.\\n\\n#BarBilling #MBar #HotelTech #MicrogennHMS #HospitalityTech #HotelOwner #BusinessGrowth #IndiaHotels #CoimbatoreIT #Hospitality\", \"ig\": \"What you don't monitor today becomes tomorrow's leakage. 🍸\\nSimple bar billing, every order accounted for.\\n📲 FREE demo: 8825792662 / 9952511119\\n#BarBilling #MBar #HotelTech #MicrogennHMS #HotelOwner #IndiaHotels #Hospitality #Reels #Trending #Viral\", \"image\": \"https://REPLACE_WITH_PUBLIC_URL/posters/MBar.png\"}, {\"n\": 10, \"date\": \"2026-12-28\", \"poster\": \"MMahal\", \"fb\": \"Fill your hall. Avoid double bookings.\\n\\nRunning a marriage hall or event venue means many dates, advances and bookings. M-Mahal helps you manage bookings so your event date is blocked and your advance is recorded.\\n\\nWhatsApp us on 8825792662 / 9952511119 for a FREE demo, or visit microgenn.com.\\n\\n#MarriageHall #EventVenue #MMahal #MicrogennHMS #BanquetHall #SmallBusinessIndia #TamilNadu #BusinessGrowth #WeddingVenue #CoimbatoreIT\", \"ig\": \"Fill your hall. Avoid double bookings. 💍\\nBooking management for marriage halls and event venues.\\n📲 FREE demo: 8825792662 / 9952511119\\n#MarriageHall #BanquetHall #MMahal #MicrogennHMS #WeddingVenue #TamilNadu #Reels #Trending #Viral #SmallBusinessIndia\", \"image\": \"https://REPLACE_WITH_PUBLIC_URL/posters/MMahal.png\"}, {\"n\": 11, \"date\": \"2026-12-30\", \"poster\": \"MAIRevenue\", \"fb\": \"Before spending more on marketing, check your room rates first.\\n\\nM-AI Revenue is AI-assisted revenue management that helps you set better room rates.\\n\\n📊 Want to see how your hotel stands? Reply SCORE for a FREE Direct Booking Scorecard covering your booking engine, mobile experience, rate visibility, direct booking strategy and conversion readiness.\\n\\nWhatsApp 8825792662 / 9952511119.\\n\\n#RevenueManagement #HotelTech #MicrogennHMS #AIRevenue #IndiaHotels #HotelOwner #HospitalityTech #BusinessGrowth #HotelBusiness #Hospitality\", \"ig\": \"Before spending more on marketing, check your room rates. 📊\\nReply SCORE for a FREE Direct Booking Scorecard.\\n📲 8825792662 / 9952511119\\n#RevenueManagement #AIRevenue #HotelTech #MicrogennHMS #HotelOwner #IndiaHotels #Hospitality #Reels #Trending #Viral\", \"image\": \"https://REPLACE_WITH_PUBLIC_URL/posters/MAIRevenue.png\"}, {\"n\": 12, \"date\": \"2027-01-01\", \"poster\": \"Main\", \"fb\": \"If you are still managing your hotel this way in 2026, you are wasting hours every day.\\n\\nOne screen for your front office, billing and housekeeping saves time and cuts confusion. Microgenn has been building hotel software since 2002.\\n\\n📈 Message BLUEPRINT to get our FREE Direct Booking Growth Blueprint: Google Hotel Ads tips, website conversion tips, booking engine best practices and direct booking promotion ideas.\\n\\nWhatsApp 8825792662 / 9952511119 or visit microgenn.com.\\n\\n#HotelManagement #MicrogennHMS #HotelSoftware #HotelTech #CoimbatoreIT #IndiaHotels #PMSSoftware #HospitalityTech #HotelOwner #BusinessGrowth\", \"ig\": \"Still managing your hotel the old way in 2026? You are wasting hours every day. ⏳\\n📈 Message BLUEPRINT for a FREE Direct Booking Growth Blueprint.\\n📲 8825792662 / 9952511119\\n#HotelManagement #MicrogennHMS #HotelSoftware #HotelTech #HospitalityTech #IndiaHotels #HotelOwner #Reels #Trending #Viral\", \"image\": \"https://REPLACE_WITH_PUBLIC_URL/posters/Main.png\"}];\nconst today = new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});\nconst p = posts.find(x => x.date === today);\nif (!p) { return []; }\nreturn [{json: p}];"
+   }
+  },
+  {
+   "id": "3",
+   "name": "Ask Senthil to approve",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    440,
+    0
+   ],
+   "parameters": {
+    "resource": "message",
+    "operation": "sendAndWait",
+    "sendTo": "admin@microgenn.com",
+    "subject": "=Approve post {{ $json.n }}: {{ $json.poster }}",
+    "message": "=Facebook:\n{{ $json.fb }}\n\nInstagram:\n{{ $json.ig }}\n\nPoster: {{ $json.image }}",
+    "approvalOptions": {
+     "values": {
+      "approvalType": "double"
+     }
+    }
+   }
+  },
+  {
+   "id": "4",
+   "name": "Approved?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    660,
+    0
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "typeValidation": "strict",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "c1",
+       "leftValue": "={{ $json.data.approved }}",
+       "rightValue": true,
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    }
+   }
+  },
+  {
+   "id": "5",
+   "name": "Post to Facebook Page",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    880,
+    -100
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://graph.facebook.com/v21.0/REPLACE_WITH_FACEBOOK_PAGE_ID/photos",
+    "sendBody": true,
+    "specifyBody": "keypair",
+    "bodyParameters": {
+     "parameters": [
+      {
+       "name": "url",
+       "value": "={{ $('Today\\'s post').item.json.image }}"
+      },
+      {
+       "name": "caption",
+       "value": "={{ $('Today\\'s post').item.json.fb }}"
+      },
+      {
+       "name": "access_token",
+       "value": "REPLACE_WITH_PAGE_ACCESS_TOKEN"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "6",
+   "name": "Instagram: create media",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    880,
+    100
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://graph.facebook.com/v21.0/REPLACE_WITH_INSTAGRAM_ACCOUNT_ID/media",
+    "sendBody": true,
+    "specifyBody": "keypair",
+    "bodyParameters": {
+     "parameters": [
+      {
+       "name": "image_url",
+       "value": "={{ $('Today\\'s post').item.json.image }}"
+      },
+      {
+       "name": "caption",
+       "value": "={{ $('Today\\'s post').item.json.ig }}"
+      },
+      {
+       "name": "access_token",
+       "value": "REPLACE_WITH_PAGE_ACCESS_TOKEN"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "7",
+   "name": "Instagram: publish",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1100,
+    100
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://graph.facebook.com/v21.0/REPLACE_WITH_INSTAGRAM_ACCOUNT_ID/media_publish",
+    "sendBody": true,
+    "specifyBody": "keypair",
+    "bodyParameters": {
+     "parameters": [
+      {
+       "name": "creation_id",
+       "value": "={{ $json.id }}"
+      },
+      {
+       "name": "access_token",
+       "value": "REPLACE_WITH_PAGE_ACCESS_TOKEN"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Every Mon/Wed/Fri 10:00 IST": {
+   "main": [
+    [
+     {
+      "node": "Today's post",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Today's post": {
+   "main": [
+    [
+     {
+      "node": "Ask Senthil to approve",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ask Senthil to approve": {
+   "main": [
+    [
+     {
+      "node": "Approved?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Approved?": {
+   "main": [
+    [
+     {
+      "node": "Post to Facebook Page",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Instagram: create media",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    []
+   ]
+  },
+  "Instagram: create media": {
+   "main": [
+    [
+     {
+      "node": "Instagram: publish",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "Asia/Kolkata"
+ }
+}

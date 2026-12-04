@@ -1,0 +1,117 @@
+{
+  "name": "Microgenn - Reel Maker (short-video-maker)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": { "interval": [ { "field": "cronExpression", "expression": "0 11 * * 2,4" } ] }
+      },
+      "name": "Tue/Thu 11:00 IST",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "const topics = [\n  { title: '3 billing mistakes hotels make', scenes: [\n    { text: 'Still billing guests on paper? Hotels lose money every single day.', searchTerms: ['hotel reception'] },\n    { text: 'Mistake one: missed extra charges like laundry and food.', searchTerms: ['hotel room service'] },\n    { text: 'Mistake two: slow checkout that annoys guests.', searchTerms: ['hotel checkout'] },\n    { text: 'Mistake three: no daily revenue report for the owner.', searchTerms: ['hotel manager laptop'] },\n    { text: 'Microgenn hotel software fixes all three. Message us on WhatsApp for a free demo.', searchTerms: ['hotel lobby'] }\n  ]},\n  { title: 'WhatsApp booking for hotels', scenes: [\n    { text: 'Guests want to book on WhatsApp, not call you.', searchTerms: ['person phone chat'] },\n    { text: 'Send rates, photos and confirmation in seconds.', searchTerms: ['hotel room'] },\n    { text: 'Microgenn connects WhatsApp to your hotel software. Ask us for a free demo.', searchTerms: ['hotel front desk'] }\n  ]},\n  { title: 'Know your daily revenue', scenes: [\n    { text: 'Can you see your hotel revenue right now?', searchTerms: ['business chart'] },\n    { text: 'With Microgenn, rooms, restaurant and bar sales show in one dashboard.', searchTerms: ['restaurant dining'] },\n    { text: 'Book your free demo at microgenn dot com.', searchTerms: ['hotel resort'] }\n  ]}\n];\nconst day = Math.floor(Date.now() / 86400000);\nconst t = topics[day % topics.length];\nreturn [{ json: { title: t.title, body: { scenes: t.scenes, config: { paddingBack: 1500, music: 'chill', voice: 'af_heart', orientation: 'portrait' } } } }];"
+      },
+      "name": "Pick topic and scenes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://short-video-maker:3123/api/short-video",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {}
+      },
+      "name": "Create video",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 0]
+    },
+    {
+      "parameters": { "amount": 3, "unit": "minutes" },
+      "name": "Wait for render",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [660, 0]
+    },
+    {
+      "parameters": {
+        "url": "=http://short-video-maker:3123/api/short-video/{{ $('Create video').item.json.videoId }}/status",
+        "options": {}
+      },
+      "name": "Check status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [880, 0]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "typeValidation": "loose" },
+          "conditions": [
+            {
+              "id": "ready",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "ready",
+              "operator": { "type": "string", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Is ready?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1100, 0]
+    },
+    {
+      "parameters": {
+        "url": "=http://short-video-maker:3123/api/short-video/{{ $('Create video').item.json.videoId }}",
+        "options": { "response": { "response": { "responseFormat": "file" } } }
+      },
+      "name": "Download MP4",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1320, -80]
+    },
+    {
+      "parameters": {
+        "sendTo": "senthil@microgenn.com",
+        "subject": "=Reel ready for approval: {{ $('Pick topic and scenes').item.json.title }}",
+        "message": "Your Microgenn reel is rendered and attached. Reply OK to approve. Posting to Instagram/Facebook Reels is switched on only after the Meta tokens are added.",
+        "options": { "attachmentsUi": { "attachmentsBinary": [ { "property": "data" } ] } }
+      },
+      "name": "Email reel for approval",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [1540, -80],
+      "credentials": {}
+    },
+    {
+      "parameters": {
+        "content": "Still rendering. Re-run later or lengthen the Wait node. Posting to IG/FB Reels is added after Meta tokens exist."
+      },
+      "name": "Note: not ready",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [1320, 120]
+    }
+  ],
+  "connections": {
+    "Tue/Thu 11:00 IST": { "main": [ [ { "node": "Pick topic and scenes", "type": "main", "index": 0 } ] ] },
+    "Pick topic and scenes": { "main": [ [ { "node": "Create video", "type": "main", "index": 0 } ] ] },
+    "Create video": { "main": [ [ { "node": "Wait for render", "type": "main", "index": 0 } ] ] },
+    "Wait for render": { "main": [ [ { "node": "Check status", "type": "main", "index": 0 } ] ] },
+    "Check status": { "main": [ [ { "node": "Is ready?", "type": "main", "index": 0 } ] ] },
+    "Is ready?": { "main": [ [ { "node": "Download MP4", "type": "main", "index": 0 } ], [] ] },
+    "Download MP4": { "main": [ [ { "node": "Email reel for approval", "type": "main", "index": 0 } ] ] }
+  },
+  "settings": { "executionOrder": "v1", "timezone": "Asia/Kolkata" }
+}
